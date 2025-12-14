@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>ООО "РЖД-ТехСервис" - Настройки</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>ООО "РЖД-ТехСервис"</h1>
+        <h2>Настройки системы</h2>
+    </header>
+    
+    <nav id="mainNav">
+        <!-- Навигация будет динамически обновлена -->
+    </nav>
+    
+    <section>
+        <div class="box">
+            <h2>Профиль пользователя</h2>
+            <form id="profileForm">
+                <div style="display: flex; gap: 20px; margin-bottom: 20px;">
+                    <div style="flex: 1;">
+                        <strong>Логин:</strong><br>
+                        <input type="text" id="profileUsername" readonly style="background-color: #f0f0f0;">
+                    </div>
+                    <div style="flex: 1;">
+                        <strong>Роль:</strong><br>
+                        <input type="text" id="profileRole" readonly style="background-color: #f0f0f0;">
+                    </div>
+                    <div style="flex: 1;">
+                        <strong>Дата регистрации:</strong><br>
+                        <input type="text" id="profileRegDate" readonly style="background-color: #f0f0f0;">
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 20px; margin-bottom: 20px;">
+                    <div style="flex: 1;">
+                        <strong>ФИО:</strong><br>
+                        <input type="text" id="profileFullName" placeholder="Введите ФИО">
+                    </div>
+                    <div style="flex: 1;">
+                        <strong>Email:</strong><br>
+                        <input type="email" id="profileEmail" placeholder="email@example.com">
+                    </div>
+                    <div style="flex: 1;">
+                        <strong>Телефон:</strong><br>
+                        <input type="text" id="profilePhone" placeholder="+7 (XXX) XXX-XX-XX">
+                    </div>
+                </div>
+                
+                <div>
+                    <button type="button" onclick="saveProfile()">Сохранить профиль</button>
+                    <button type="button" onclick="resetProfile()">Сбросить изменения</button>
+                </div>
+                
+                <div id="profileMessage" style="margin-top: 15px;"></div>
+            </form>
+        </div>
+        
+        <div class="box">
+            <h2>Смена пароля</h2>
+            <form id="passwordForm">
+                <div style="margin-bottom: 15px;">
+                    <strong>Текущий пароль:</strong><br>
+                    <input type="password" id="currentPassword" placeholder="Введите текущий пароль">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong>Новый пароль:</strong><br>
+                    <input type="password" id="newPassword" placeholder="Введите новый пароль">
+                    <div style="font-size: 12px; color: #666; margin-top: 5px;">
+                        Пароль должен содержать минимум 8 символов, включая цифры и буквы
+                    </div>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong>Повторите новый пароль:</strong><br>
+                    <input type="password" id="confirmPassword" placeholder="Повторите новый пароль">
+                </div>
+                
+                <div>
+                    <button type="button" onclick="changePassword()">Сменить пароль</button>
+                </div>
+                
+                <div id="passwordMessage" style="margin-top: 15px;"></div>
+            </form>
+        </div>
+        
+        <div class="box">
+            <h2>Настройки системы</h2>
+            <form id="systemSettingsForm">
+                <div style="margin-bottom: 15px;">
+                    <strong>Валюта:</strong><br>
+                    <select id="currency">
+                        <option value="RUB">Российский рубль (RUB)</option>
+                        <option value="USD">Доллар США (USD)</option>
+                        <option value="EUR">Евро (EUR)</option>
+                    </select>
+                </div>
+                
+                <div style="margin-bottom: 15px;">
+                    <strong>Формат даты:</strong><br>
+                    <select id="dateFormat">
+                        <option value="DD.MM.YYYY">ДД.ММ.ГГГГ</option>
+                        <option value="YYYY-MM-DD">ГГГГ-ММ-ДД</option>
+                        <option value="MM/DD/YYYY">ММ/ДД/ГГГГ</option>
+                    </select>
+                </div>
+                
+                <div style="margin-bottom: 15px;">
+                    <strong>Язык интерфейса:</strong><br>
+                    <select id="language">
+                        <option value="ru">Русский</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+                
+                <div style="margin-bottom: 15px;">
+                    <input type="checkbox" id="autoSave" checked>
+                    <label for="autoSave">Автоматическое сохранение черновиков</label>
+                </div>
+                
+                <div style="margin-bottom: 15px;">
+                    <input type="checkbox" id="emailNotifications" checked>
+                    <label for="emailNotifications">Уведомления по email</label>
+                </div>
+                
+                <div style="margin-bottom: 15px;">
+                    <input type="checkbox" id="printConfirmation">
+                    <label for="printConfirmation">Запрашивать подтверждение перед печатью</label>
+                </div>
+                
+                <div>
+                    <button type="button" onclick="saveSystemSettings()">Сохранить настройки</button>
+                    <button type="button" onclick="loadDefaultSettings()">Загрузить настройки по умолчанию</button>
+                </div>
+                
+                <div id="settingsMessage" style="margin-top: 15px;"></div>
+            </form>
+        </div>
+        
+        <div class="box">
+            <h2>Дополнительные функции</h2>
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <button onclick="backupData()">Создать резервную копию</button>
+                <button onclick="restoreData()">Восстановить из резервной копии</button>
+                <button onclick="clearHistory()">Очистить историю</button>
+                <button onclick="exportAllData()">Экспорт всех данных</button>
+                <button onclick="showSystemInfo()">Информация о системе</button>
+            </div>
+        </div>
+        
+        <div class="box">
+            <h2>О системе</h2>
+            <p><strong>Версия системы:</strong> 2.0.0</p>
+            <p><strong>Дата сборки:</strong> 15.12.2025</p>
+            <p><strong>Разработчик:</strong> ООО "РЖД-ТехСервис"</p>
+            <p><strong>Техническая поддержка:</strong> support@rzd-techservice.ru</p>
+            <p><strong>Лицензия:</strong> Proprietary</p>
+            
+            <div style="margin-top: 20px;">
+                <button onclick="checkForUpdates()">Проверить обновления</button>
+                <button onclick="showLicense()">Лицензионное соглашение</button>
+                <button onclick="showHelp()">Справка</button>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <p>© 2025 ООО "РЖД-ТехСервис". Все права защищены.</p>
+        <p>Контактная информация: тел. +7 (495) 123-45-67, email: info@rzd-techservice.ru</p>
+    </footer>
+    
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserProfile();
+            loadSystemSettings();
+        });
+    </script>
+</body>
+</html>

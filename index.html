@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>ООО "РЖД-ТехСервис" - Вход в систему</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>ООО "РЖД-ТехСервис"</h1>
+        <h2>Автоматизированная система документооборота</h2>
+    </header>
+    
+    <!-- Навигация только с одной ссылкой для неавторизованных -->
+    <nav id="mainNav">
+        <a href="index.html" class="active">Вход в систему</a>
+        <!-- Остальные ссылки будут добавлены после авторизации -->
+    </nav>
+    
+    <section>
+        <h2>Вход в систему</h2>
+        <div class="box">
+            <p>Для доступа к системе введите логин и пароль:</p>
+            <form id="loginForm">
+                <div>
+                    <strong>Логин:</strong><br>
+                    <input type="text" id="username" placeholder="Введите логин">
+                </div>
+                <div>
+                    <strong>Пароль:</strong><br>
+                    <input type="password" id="password" placeholder="Введите пароль">
+                </div>
+                <div>
+                    <button type="button" onclick="login()">Войти</button>
+                </div>
+            </form>
+            <p id="loginMessage"></p>
+            <p><em>Для тестирования используйте: логин - admin, пароль - password</em></p>
+        </div>
+    </section>
+    
+    <footer>
+        <p>© 2025 ООО "РЖД-ТехСервис". Все права защищены.</p>
+        <p>Контактная информация: тел. +7 (495) 123-45-67, email: info@rzd-techservice.ru</p>
+    </footer>
+    
+    <script src="script.js"></script>
+    <script>
+        // Инициализация навигации при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            updateNavigation();
+        });
+    </script>
+</body>
+</html>

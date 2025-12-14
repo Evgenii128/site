@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>ООО "РЖД-ТехСервис" - Статистика</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>ООО "РЖД-ТехСервис"</h1>
+        <h2>Статистика и отчеты</h2>
+    </header>
+    
+    <nav id="mainNav">
+        <!-- Навигация будет динамически обновлена -->
+    </nav>
+    
+    <section>
+        <div class="box">
+            <h2>Выбор периода</h2>
+            <div style="display: flex; gap: 20px; align-items: flex-end;">
+                <div style="flex: 1;">
+                    <strong>Период:</strong><br>
+                    <select id="periodSelect" onchange="updatePeriod()" style="width: 100%;">
+                        <option value="month">Текущий месяц</option>
+                        <option value="quarter">Текущий квартал</option>
+                        <option value="year">Текущий год</option>
+                        <option value="custom">Произвольный период</option>
+                    </select>
+                </div>
+                <div id="customPeriod" style="display: none; flex: 2; gap: 10px;">
+                    <div style="flex: 1;">
+                        <strong>С:</strong><br>
+                        <input type="text" id="statDateFrom" placeholder="ДД.ММ.ГГГГ">
+                    </div>
+                    <div style="flex: 1;">
+                        <strong>По:</strong><br>
+                        <input type="text" id="statDateTo" placeholder="ДД.ММ.ГГГГ">
+                    </div>
+                </div>
+                <div>
+                    <button onclick="loadStatistics()">Обновить статистику</button>
+                    <button onclick="generateReport()">Сформировать отчет</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="box">
+            <h2>Общая статистика</h2>
+            <div id="generalStats" class="stats-grid">
+                <!-- Статистика будет загружена динамически -->
+                <div class="stat-card">
+                    <h3>Всего документов</h3>
+                    <div class="stat-value" id="totalDocs">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Общая сумма</h3>
+                    <div class="stat-value" id="totalAmount">0 руб.</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Средний чек</h3>
+                    <div class="stat-value" id="avgAmount">0 руб.</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Клиентов</h3>
+                    <div class="stat-value" id="totalClients">0</div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="display: flex; gap: 20px;">
+            <div style="flex: 1;">
+                <div class="box">
+                    <h2>По типам документов</h2>
+                    <table id="docTypeStats">
+                        <tr>
+                            <th>Тип документа</th>
+                            <th>Количество</th>
+                            <th>Сумма</th>
+                            <th>Доля</th>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+            <div style="flex: 1;">
+                <div class="box">
+                    <h2>Топ клиентов</h2>
+                    <table id="topClients">
+                        <tr>
+                            <th>Клиент</th>
+                            <th>Документов</th>
+                            <th>Сумма</th>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="box">
+            <h2>Динамика по месяцам</h2>
+            <div id="monthlyChart">
+                <!-- График будет создан динамически -->
+                <canvas id="statsChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+        
+        <div class="box">
+            <h2>Экспорт отчетов</h2>
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <button onclick="exportStatsToCSV()">Экспорт статистики (CSV)</button>
+                <button onclick="exportStatsToPDF()">Экспорт отчета (PDF)</button>
+                <button onclick="printStats()">Печать отчета</button>
+                <button onclick="emailReport()">Отправить по email</button>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <p>© 2025 ООО "РЖД-ТехСервис". Все права защищены.</p>
+        <p>Контактная информация: тел. +7 (495) 123-45-67, email: info@rzd-techservice.ru</p>
+    </footer>
+    
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        let statsChart = null;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStatistics();
+            setupPeriodDates();
+        });
+        
+        function setupPeriodDates() {
+            const today = new Date();
+            const monthStart = new Date(today.getFullYear(), today.getMonth(), 1);
+            
+            document.getElementById('statDateFrom').placeholder = monthStart.toLocaleDateString('ru-RU');
+            document.getElementById('statDateTo').placeholder = today.toLocaleDateString('ru-RU');
+        }
+        
+        function updatePeriod() {
+            const period = document.getElementById('periodSelect').value;
+            const customPeriod = document.getElementById('customPeriod');
+            customPeriod.style.display = period === 'custom' ? 'flex' : 'none';
+        }
+    </script>
+</body>
+</html>

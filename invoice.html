@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>ООО "РЖД-ТехСервис" - Формирование счета</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>ООО "РЖД-ТехСервис"</h1>
+        <h2>Автоматизированная система документооборота</h2>
+    </header>
+    
+    <nav id="mainNav">
+        <!-- Навигация будет динамически обновлена -->
+    </nav>
+    
+    <section>
+        <h2>Формирование счета</h2>
+        <div class="box">
+            <p>Заполните данные для формирования счета:</p>
+            <form id="invoiceForm">
+                <div>
+                    <strong>Номер счета:</strong><br>
+                    <input type="text" id="invoiceNumber" placeholder="Например: 2025-001">
+                </div>
+                <div>
+                    <strong>Дата счета:</strong><br>
+                    <input type="text" id="invoiceDate" placeholder="ДД.ММ.ГГГГ">
+                </div>
+                <div>
+                    <strong>Клиент:</strong><br>
+                    <input type="text" id="clientName" placeholder="Наименование организации">
+                </div>
+                <div>
+                    <strong>ИНН клиента:</strong><br>
+                    <input type="text" id="clientINN" placeholder="10 или 12 цифр">
+                </div>
+                <div>
+                    <strong>Адрес клиента:</strong><br>
+                    <input type="text" id="clientAddress" placeholder="Юридический адрес">
+                </div>
+                <div>
+                    <strong>Услуга:</strong><br>
+                    <select id="serviceType">
+                        <option value="">Выберите услугу</option>
+                        <option value="ТО-001">ТО-001 - Техническое обслуживание локомотива</option>
+                        <option value="ТО-002">ТО-002 - Техническое обслуживание грузового вагона</option>
+                        <option value="ТО-003">ТО-003 - Техническое обслуживание пассажирского вагона</option>
+                        <option value="Р-001">Р-001 - Текущий ремонт локомотива</option>
+                        <option value="Р-002">Р-002 - Средний ремонт грузового вагона</option>
+                        <option value="Р-003">Р-003 - Капитальный ремонт пассажирского вагона</option>
+                        <option value="Д-001">Д-001 - Комплексная диагностика локомотива</option>
+                        <option value="АВ-001">АВ-001 - Экстренный выезд аварийной бригады</option>
+                        <option value="ПН-001">ПН-001 - Пуско-наладочные работы</option>
+                        <option value="КА-001">КА-001 - Технический аудит предприятия</option>
+                    </select>
+                </div>
+                <div>
+                    <strong>Описание услуги:</strong><br>
+                    <textarea id="serviceDescription" placeholder="Детальное описание услуги" rows="3"></textarea>
+                </div>
+                <div>
+                    <strong>Количество:</strong><br>
+                    <input type="number" id="serviceQuantity" placeholder="Например: 2" min="1" value="1">
+                </div>
+                <div>
+                    <strong>Цена за единицу (руб.):</strong><br>
+                    <input type="text" id="unitPrice" placeholder="В рублях">
+                </div>
+                <div>
+                    <strong>Сумма (руб.):</strong><br>
+                    <input type="text" id="invoiceAmount" placeholder="Будет рассчитана автоматически" readonly>
+                </div>
+                <div>
+                    <strong>Срок оплаты:</strong><br>
+                    <input type="text" id="paymentTerm" placeholder="ДД.ММ.ГГГГ">
+                </div>
+                <div>
+                    <strong>Основание:</strong><br>
+                    <input type="text" id="invoiceBase" placeholder="Договор, заявка и т.д.">
+                </div>
+                <div>
+                    <button type="button" onclick="calculateAmount()">Рассчитать сумму</button>
+                    <button type="button" onclick="generateInvoice()">Сформировать счет</button>
+                    <button type="button" onclick="clearForm()">Очистить форму</button>
+                </div>
+            </form>
+            <div id="invoiceResult" class="result-box"></div>
+        </div>
+        
+        <div class="box">
+            <h3>Реквизиты ООО "РЖД-ТехСервис"</h3>
+            <p><strong>Полное наименование:</strong> Общество с ограниченной ответственностью "РЖД-ТехСервис"</p>
+            <p><strong>Юридический адрес:</strong> 115280, г. Москва, ул. Ленинская Слобода, д. 26</p>
+            <p><strong>ИНН:</strong> 7701234567</p>
+            <p><strong>КПП:</strong> 770101001</p>
+            <p><strong>ОГРН:</strong> 1123456789012</p>
+            <p><strong>Расчетный счет:</strong> 40702810123456789012</p>
+            <p><strong>Банк:</strong> ПАО "Сбербанк" г. Москва</p>
+            <p><strong>БИК:</strong> 044525225</p>
+            <p><strong>Корреспондентский счет:</strong> 30101810000000000225</p>
+            <p><strong>Генеральный директор:</strong> Петров Иван Сергеевич</p>
+            <p><strong>Главный бухгалтер:</strong> Сидорова Мария Ивановна</p>
+        </div>
+        
+        <div class="box">
+            <h3>Инструкция по формированию счета</h3>
+            <p><strong>1. Заполните обязательные поля:</strong></p>
+            <ul>
+                <li>Номер счета (уникальный номер документа)</li>
+                <li>Дата счета (дата формирования документа)</li>
+                <li>Наименование клиента (полное название организации)</li>
+                <li>Выберите услугу из списка</li>
+                <li>Укажите количество и цену</li>
+            </ul>
+            
+            <p><strong>2. Нажмите "Рассчитать сумму":</strong></p>
+            <ul>
+                <li>Система автоматически рассчитает общую сумму</li>
+                <li>Проверьте правильность расчетов</li>
+            </ul>
+            
+            <p><strong>3. Нажмите "Сформировать счет":</strong></p>
+            <ul>
+                <li>Система сгенерирует готовый счет</li>
+                <li>Счет можно распечатать (Ctrl+P)</li>
+                <li>Информация о сформированном счете сохранится в системе</li>
+            </ul>
+            
+            <p><em>Все сформированные счета регистрируются в системе и доступны для поиска и повторного использования.</em></p>
+        </div>
+    </section>
+    
+    <footer>
+        <p>© 2025 ООО "РЖД-ТехСервис". Все права защищены.</p>
+        <p>Контактная информация: тел. +7 (495) 123-45-67, email: info@rzd-techservice.ru</p>
+        <p>Техническая поддержка: support@rzd-techservice.ru</p>
+    </footer>
+    
+    <script src="script.js"></script>
+    <script>
+        // Дополнительные функции для страницы счета
+        function calculateAmount() {
+            const quantity = document.getElementById('serviceQuantity').value;
+            const unitPrice = document.getElementById('unitPrice').value;
+            
+            if (!quantity || !unitPrice) {
+                alert('Пожалуйста, заполните количество и цену за единицу');
+                return;
+            }
+            
+            const quantityNum = parseInt(quantity);
+            const unitPriceNum = parseFloat(unitPrice.replace(',', '.'));
+            
+            if (isNaN(quantityNum) || isNaN(unitPriceNum)) {
+                alert('Пожалуйста, введите корректные числовые значения');
+                return;
+            }
+            
+            const amount = quantityNum * unitPriceNum;
+            document.getElementById('invoiceAmount').value = amount.toFixed(2).replace('.', ',');
+        }
+        
+        // Автоматическое заполнение цены при выборе услуги
+        document.getElementById('serviceType').addEventListener('change', function() {
+            const serviceCode = this.value;
+            const priceMap = {
+                'ТО-001': '8500',
+                'ТО-002': '4200',
+                'ТО-003': '6800',
+                'Р-001': '45000',
+                'Р-002': '32000',
+                'Р-003': '280000',
+                'Д-001': '22000',
+                'АВ-001': '15000',
+                'ПН-001': '120000',
+                'КА-001': '25000'
+            };
+            
+            if (priceMap[serviceCode]) {
+                document.getElementById('unitPrice').value = priceMap[serviceCode];
+                calculateAmount();
+            }
+        });
+        
+        // Автоматическое заполнение даты оплаты (через 5 дней)
+        document.getElementById('invoiceDate').addEventListener('input', function() {
+            const invoiceDate = this.value;
+            if (invoiceDate && invoiceDate.match(/\d{2}\.\d{2}\.\d{4}/)) {
+                const parts = invoiceDate.split('.');
+                const date = new Date(parts[2], parts[1] - 1, parts[0]);
+                date.setDate(date.getDate() + 5);
+                const paymentDate = date.toLocaleDateString('ru-RU');
+                document.getElementById('paymentTerm').placeholder = paymentDate;
+            }
+        });
+    </script>
+</body>
+</html>

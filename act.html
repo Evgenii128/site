@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>ООО "РЖД-ТехСервис" - Акт выполненных работ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>ООО "РЖД-ТехСервис"</h1>
+        <h2>Автоматизированная система документооборота</h2>
+    </header>
+    
+    <nav id="mainNav">
+        <!-- Навигация будет динамически обновлена -->
+    </nav>
+    
+    <section>
+        <h2>Акт выполненных работ</h2>
+        <div class="box">
+            <p>Формирование акта выполненных работ:</p>
+            <form id="actForm">
+                <div>
+                    <strong>Номер акта:</strong><br>
+                    <input type="text" id="actNumber" placeholder="Например: АВР-2025-001">
+                </div>
+                <div>
+                    <strong>Дата составления акта:</strong><br>
+                    <input type="text" id="actCreateDate" placeholder="ДД.ММ.ГГГГ">
+                </div>
+                <div>
+                    <strong>Дата выполнения работ:</strong><br>
+                    <input type="text" id="actDate" placeholder="ДД.ММ.ГГГГ">
+                </div>
+                <div>
+                    <strong>Основание:</strong><br>
+                    <input type="text" id="actBase" placeholder="Договор №, Счет № и т.д.">
+                </div>
+                <div>
+                    <strong>Заказчик:</strong><br>
+                    <input type="text" id="actClient" placeholder="Наименование организации">
+                </div>
+                <div>
+                    <strong>ИНН заказчика:</strong><br>
+                    <input type="text" id="actClientINN" placeholder="10 или 12 цифр">
+                </div>
+                <div>
+                    <strong>Адрес заказчика:</strong><br>
+                    <input type="text" id="actClientAddress" placeholder="Юридический адрес">
+                </div>
+                <div>
+                    <strong>Место выполнения работ:</strong><br>
+                    <input type="text" id="workLocation" placeholder="Адрес места выполнения работ">
+                </div>
+                <div>
+                    <strong>Период выполнения работ:</strong><br>
+                    <input type="text" id="workPeriod" placeholder="С ДД.ММ.ГГГГ по ДД.ММ.ГГГГ">
+                </div>
+                <div>
+                    <strong>Описание работ:</strong><br>
+                    <textarea id="workDescription" placeholder="Подробное описание выполненных работ" rows="4"></textarea>
+                </div>
+                <div>
+                    <strong>Результат работ:</strong><br>
+                    <textarea id="workResult" placeholder="Результат выполненных работ" rows="3"></textarea>
+                </div>
+                <div>
+                    <strong>Единица измерения:</strong><br>
+                    <select id="workUnit">
+                        <option value="ед.">штука (ед.)</option>
+                        <option value="час">час</option>
+                        <option value="комплект">комплект</option>
+                        <option value="км">километр (км)</option>
+                        <option value="сутки">сутки</option>
+                        <option value="месяц">месяц</option>
+                    </select>
+                </div>
+                <div>
+                    <strong>Количество:</strong><br>
+                    <input type="number" id="workQuantity" placeholder="Например: 2" min="1" value="1">
+                </div>
+                <div>
+                    <strong>Цена за единицу (руб.):</strong><br>
+                    <input type="text" id="actUnitPrice" placeholder="В рублях">
+                </div>
+                <div>
+                    <strong>Стоимость работ (руб.):</strong><br>
+                    <input type="text" id="actAmount" placeholder="Будет рассчитана автоматически" readonly>
+                </div>
+                <div>
+                    <strong>НДС:</strong><br>
+                    <select id="actVAT">
+                        <option value="20">20%</option>
+                        <option value="0">Без НДС</option>
+                    </select>
+                </div>
+                <div>
+                    <strong>Всего к оплате (руб.):</strong><br>
+                    <input type="text" id="actTotalAmount" placeholder="С учетом НДС" readonly>
+                </div>
+                <div>
+                    <strong>Примечания:</strong><br>
+                    <textarea id="actNotes" placeholder="Дополнительная информация" rows="2"></textarea>
+                </div>
+                <div>
+                    <button type="button" onclick="calculateActAmount()">Рассчитать стоимость</button>
+                    <button type="button" onclick="generateAct()">Сформировать акт</button>
+                    <button type="button" onclick="clearActForm()">Очистить форму</button>
+                    <button type="button" onclick="printAct()">Распечатать акт</button>
+                </div>
+            </form>
+            <div id="actResult" class="result-box"></div>
+        </div>
+        
+        <div class="box">
+            <h3>Информация о сторонах</h3>
+            <p><strong>Исполнитель:</strong></p>
+            <p>ООО "РЖД-ТехСервис"<br>
+            Юридический адрес: 115280, г. Москва, ул. Ленинская Слобода, д. 26<br>
+            ИНН 7701234567, КПП 770101001, ОГРН 1123456789012<br>
+            р/с 40702810123456789012 в ПАО "Сбербанк" г. Москва<br>
+            БИК 044525225, к/с 30101810000000000225<br>
+            Генеральный директор: Петров Иван Сергеевич</p>
+            
+            <p><strong>Ответственный за составление акта:</strong></p>
+            <p><input type="text" id="responsiblePerson" placeholder="ФИО ответственного лица" style="width: 100%;"></p>
+            
+            <p><strong>Должность:</strong></p>
+            <p><input type="text" id="responsiblePosition" placeholder="Должность ответственного лица" style="width: 100%;"></p>
+        </div>
+        
+        <div class="box">
+            <h3>Требования к акту выполненных работ</h3>
+            <p><strong>Акт выполненных работ должен содержать:</strong></p>
+            <ul>
+                <li>Номер и дату составления акта</li>
+                <li>Реквизиты сторон (Исполнитель и Заказчик)</li>
+                <li>Основание для выполнения работ (договор, заявка)</li>
+                <li>Подробное описание выполненных работ</li>
+                <li>Период выполнения работ</li>
+                <li>Место выполнения работ</li>
+                <li>Стоимость работ (с выделением НДС)</li>
+                <li>Подписи сторон и печати (при наличии)</li>
+            </ul>
+            
+            <p><strong>Порядок подписания акта:</strong></p>
+            <ol>
+                <li>Акт составляется в двух экземплярах</li>
+                <li>Оба экземпляра подписываются Исполнителем</li>
+                <li>Акт направляется Заказчику для подписания</li>
+                <li>После подписания Заказчиком один экземпляр остается у Исполнителя, второй - у Заказчика</li>
+                <li>Акт является основанием для оплаты выполненных работ</li>
+            </ol>
+            
+            <p><em>Акт выполненных работ имеет юридическую силу и может использоваться в качестве доказательства в суде.</em></p>
+        </div>
+    </section>
+    
+    <footer>
+        <p>© 2025 ООО "РЖД-ТехСервис". Все права защищены.</p>
+        <p>Контактная информация: тел. +7 (495) 123-45-67, email: info@rzd-techservice.ru</p>
+        <p>Бухгалтерия: accounting@rzd-techservice.ru</p>
+    </footer>
+    
+    <script src="script.js"></script>
+    <script>
+        // Дополнительные функции для страницы акта
+        function calculateActAmount() {
+            const quantity = document.getElementById('workQuantity').value;
+            const unitPrice = document.getElementById('actUnitPrice').value;
+            const vatRate = document.getElementById('actVAT').value;
+            
+            if (!quantity || !unitPrice) {
+                alert('Пожалуйста, заполните количество и цену за единицу');
+                return;
+            }
+            
+            const quantityNum = parseInt(quantity);
+            const unitPriceNum = parseFloat(unitPrice.replace(',', '.'));
+            
+            if (isNaN(quantityNum) || isNaN(unitPriceNum)) {
+                alert('Пожалуйста, введите корректные числовые значения');
+                return;
+            }
+            
+            const amount = quantityNum * unitPriceNum;
+            document.getElementById('actAmount').value = amount.toFixed(2).replace('.', ',');
+            
+            // Расчет с НДС
+            if (vatRate === '20') {
+                const vatAmount = amount * 0.2;
+                const totalAmount = amount + vatAmount;
+                document.getElementById('actTotalAmount').value = totalAmount.toFixed(2).replace('.', ',');
+            } else {
+                document.getElementById('actTotalAmount').value = amount.toFixed(2).replace('.', ',');
+            }
+        }
+        
+        function printAct() {
+            if (!checkAccess()) return;
+            window.print();
+        }
+        
+        // Автоматическое заполнение дат
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date();
+            const formattedDate = today.toLocaleDateString('ru-RU');
+            document.getElementById('actCreateDate').placeholder = formattedDate;
+            document.getElementById('actDate').placeholder = formattedDate;
+            
+            // Предыдущая неделя для периода работ
+            const lastWeek = new Date(today);
+            lastWeek.setDate(lastWeek.getDate() - 7);
+            const lastWeekFormatted = lastWeek.toLocaleDateString('ru-RU');
+            document.getElementById('workPeriod').placeholder = `С ${lastWeekFormatted} по ${formattedDate}`;
+            
+            // Ответственное лицо по умолчанию
+            const userData = getUserData();
+            if (userData && userData.username === 'admin') {
+                document.getElementById('responsiblePerson').placeholder = 'Петров Иван Сергеевич';
+                document.getElementById('responsiblePosition').placeholder = 'Генеральный директор';
+            } else if (userData && userData.username === 'manager') {
+                document.getElementById('responsiblePerson').placeholder = 'Сидорова Мария Ивановна';
+                document.getElementById('responsiblePosition').placeholder = 'Менеджер по работе с клиентами';
+            }
+        });
+        
+        // Связь полей даты составления и даты выполнения
+        document.getElementById('actCreateDate').addEventListener('input', function() {
+            const createDate = this.value;
+            if (createDate && !document.getElementById('actDate').value) {
+                document.getElementById('actDate').placeholder = createDate;
+            }
+        });
+    </script>
+</body>
+</html>

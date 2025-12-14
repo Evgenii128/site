@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>ООО "РЖД-ТехСервис" - История документов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>ООО "РЖД-ТехСервис"</h1>
+        <h2>История документов</h2>
+    </header>
+    
+    <nav id="mainNav">
+        <!-- Навигация будет динамически обновлена -->
+    </nav>
+    
+    <section>
+        <div class="box">
+            <h2>Поиск документов</h2>
+            <form id="searchForm">
+                <div style="display: flex; gap: 20px; margin-bottom: 20px;">
+                    <div style="flex: 1;">
+                        <strong>Тип документа:</strong><br>
+                        <select id="docType" style="width: 100%;">
+                            <option value="all">Все документы</option>
+                            <option value="price">Прайс-лист</option>
+                            <option value="invoice">Счет</option>
+                            <option value="act">Акт выполненных работ</option>
+                        </select>
+                    </div>
+                    <div style="flex: 1;">
+                        <strong>Номер документа:</strong><br>
+                        <input type="text" id="docNumber" placeholder="Введите номер">
+                    </div>
+                    <div style="flex: 1;">
+                        <strong>Клиент:</strong><br>
+                        <input type="text" id="clientSearch" placeholder="Имя клиента">
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 20px; margin-bottom: 20px;">
+                    <div style="flex: 1;">
+                        <strong>Дата с:</strong><br>
+                        <input type="text" id="dateFrom" placeholder="ДД.ММ.ГГГГ">
+                    </div>
+                    <div style="flex: 1;">
+                        <strong>Дата по:</strong><br>
+                        <input type="text" id="dateTo" placeholder="ДД.ММ.ГГГГ">
+                    </div>
+                    <div style="flex: 1;">
+                        <strong>Сумма от:</strong><br>
+                        <input type="text" id="amountFrom" placeholder="Минимальная сумма">
+                    </div>
+                    <div style="flex: 1;">
+                        <strong>Сумма до:</strong><br>
+                        <input type="text" id="amountTo" placeholder="Максимальная сумма">
+                    </div>
+                </div>
+                
+                <div>
+                    <button type="button" onclick="searchDocuments()">Поиск</button>
+                    <button type="button" onclick="clearSearch()">Очистить</button>
+                    <button type="button" onclick="exportToCSV()">Экспорт в CSV</button>
+                    <button type="button" onclick="showAllDocuments()">Показать все</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="box">
+            <h2>Документы <span id="docCount">(0)</span></h2>
+            <div id="documentsList" class="documents-container">
+                <!-- Документы будут загружены динамически -->
+                <p id="noDocuments">Документов не найдено. Начните с создания первого документа.</p>
+            </div>
+        </div>
+        
+        <div class="box">
+            <h2>Быстрые действия</h2>
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <button onclick="window.location.href='invoice.html'">Создать счет</button>
+                <button onclick="window.location.href='act.html'">Создать акт</button>
+                <button onclick="window.location.href='price.html'">Создать прайс-лист</button>
+                <button onclick="printSelectedDocuments()">Распечатать выбранные</button>
+                <button onclick="deleteSelectedDocuments()">Удалить выбранные</button>
+                <button onclick="archiveOldDocuments()">Архивировать старые</button>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <p>© 2025 ООО "РЖД-ТехСервис". Все права защищены.</p>
+        <p>Контактная информация: тел. +7 (495) 123-45-67, email: info@rzd-techservice.ru</p>
+    </footer>
+    
+    <script src="script.js"></script>
+    <script>
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDocuments();
+            setupDatePlaceholders();
+        });
+        
+        function setupDatePlaceholders() {
+            const today = new Date();
+            const monthAgo = new Date();
+            monthAgo.setMonth(monthAgo.getMonth() - 1);
+            
+            document.getElementById('dateFrom').placeholder = monthAgo.toLocaleDateString('ru-RU');
+            document.getElementById('dateTo').placeholder = today.toLocaleDateString('ru-RU');
+        }
+    </script>
+</body>
+</html>
